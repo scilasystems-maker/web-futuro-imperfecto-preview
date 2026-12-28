@@ -393,6 +393,8 @@ const caja=()=>{
   const bl=ly+lw*.455,dh=$('.dat').offsetHeight+parseFloat(getComputedStyle($('.dat')).bottom),mh=vert?Math.min(H-bl-dh-6,W*1.25):(H-N)*.955,my=vert?bl+(H-bl-dh-6-mh)/2:N+(H-N)*.02;
   Object.assign(mano.style,{height:mh+'px',top:my+'px'});
   if(!vert){const V=W/FH,t=(e,y)=>e.a[1]=y+Math.min(1,e.ar/V)/2;const hf=Math.min(1,E.fachada.ar/V);E.fachada.a0[1]=t(E.fachada,hf>.315&&hf<.36?.226:.205);t(E.manifiesto,.115)}
+  /* plan B sin 3D: las fotos fijas usan el mismo encuadre */
+  planB.forEach((im,i)=>{const[x,y,w,g]=enc(nom[i],E[nom[i]][vert?'v':'a']),c=(m,t)=>t>.999?50:(m-t/2)/(1-t)*100;im.style.objectPosition=c(x,w)+'% '+c(y,g)+'%'});
   ini.style.height=H*5+'px';lienzo();ult=-1;
 };
 const pinta=()=>{
